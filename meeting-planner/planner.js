@@ -371,6 +371,22 @@ citySelect.addEventListener('valuechange', event => {
   });
 });
 
+const cityMenu = citySelect.querySelector('.city-menu');
+const cityTrigger = citySelect.querySelector('ui-select-trigger');
+// A short list fits under the button and the menu flips there, jumping the field.
+function fitCityMenu() {
+  const top = addButton.getBoundingClientRect().top;
+  if (top <= 0) return;
+  const next = `${Math.max(0, Math.floor(top) - 16)}px`;
+  if (cityMenu.style.maxHeight !== next) cityMenu.style.maxHeight = next;
+}
+cityTrigger.addEventListener('pointerdown', fitCityMenu);
+citySelect.addEventListener('keydown', fitCityMenu);
+window.addEventListener('scroll', fitCityMenu, true);
+window.addEventListener('resize', fitCityMenu);
+window.visualViewport?.addEventListener('resize', fitCityMenu);
+new ResizeObserver(fitCityMenu).observe(document.querySelector('#planner'));
+
 const cityList = citySelect.querySelector('ui-select-list');
 const cityScroll = Object.getOwnPropertyDescriptor(Element.prototype, 'scrollTop');
 let allowCityScroll = true;
@@ -394,5 +410,6 @@ cityList.addEventListener('wheel', () => { allowCityScroll = true; }, { capture:
 updateCityOptions();
 refreshTimeline();
 document.querySelector('#planner').hidden = false;
+fitCityMenu();
 setInterval(renderPast, 15_000);
 document.addEventListener('visibilitychange', renderPast);

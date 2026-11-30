@@ -393,7 +393,15 @@ ui-select-trigger:active .add-city,
 }
 
 .duration-menu { min-width: 150px; }
-.city-menu { width: 294px; }
+.city-menu {
+  display: flex;
+  flex-direction: column;
+  width: 294px;
+  overflow: hidden;
+}
+.city-menu .city-search,
+.city-menu ui-select-empty { flex: none; }
+.city-menu ui-select-list { min-height: 0; }
 ui-select-list { display: block; max-height: min(250px, 38dvh); overflow-y: auto; overscroll-behavior: contain; }
 
 ui-select-item {
