@@ -17,7 +17,7 @@
   --radius: 8px;
   --toolbar-h: 56px;
   --sidebar-w: 264px;
-  font-family: Manrope, system-ui, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   background: var(--bg);
   color: var(--text);
 }
