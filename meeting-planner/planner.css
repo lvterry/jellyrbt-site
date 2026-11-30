@@ -121,6 +121,9 @@ h1 {
 
 .duration-control:hover, .duration-control[aria-expanded="true"],
 .date-control:focus-within { background: var(--surface-hover); }
+.date-control:active,
+.duration-control:active,
+ui-select-trigger:active .duration-control { transform: translateY(1px); }
 .control .icon { color: var(--muted); }
 .date-control { padding-right: 0; }
 .date-control > .icon { pointer-events: none; }
@@ -354,7 +357,9 @@ h1 {
 }
 
 .add-city:hover, .add-city[aria-expanded="true"] { background: var(--surface-hover); }
-.add-city:active, .remove-city:active { transform: translateY(1px); }
+.add-city:active,
+ui-select-trigger:active .add-city,
+.remove-city:active { transform: translateY(1px); }
 
 .legend {
   display: flex;
