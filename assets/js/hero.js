@@ -2,6 +2,7 @@
    point clouds. No external rendering library. WebGL and Canvas share targets. */
 (async () => {
   'use strict';
+  const scriptUrl = document.currentScript.src;
   let canvas=document.getElementById('particles');
   const stage=canvas.parentElement, toggle=document.getElementById('motion-toggle');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -80,7 +81,10 @@
   let seed=71;
   const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
   const seeds=Float32Array.from({length:count},random);
-  const images=Array.from({length:10},(_,i)=>`assets/plants/medusa-${String(i+1).padStart(2,'0')}.webp`);
+  const images = Array.from({ length: 10 }, (_, index) => {
+    const number = String(index + 1).padStart(2, '0');
+    return new URL(`../plants/medusa-${number}.webp`, scriptUrl).href;
+  });
   function load(src){return new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(new Error(`Unable to load ${src}`));image.src=src;});}
   function morton(x,y){let n=0;for(let b=0;b<10;b++){n|=((x>>b)&1)<<(2*b);n|=((y>>b)&1)<<(2*b+1);}return n;}
   function sample(image){

@@ -1,13 +1,16 @@
 {
   "name": "jellyrbt-site",
   "private": true,
-  "description": "Static JellyRabbit site. Build only vendors the DialKit vanilla bundle for the Murmurs study.",
+  "description": "Static JellyRabbit site with vendored browser components.",
   "scripts": {
-    "build": "node scripts/vendor-dialkit.mjs",
+    "build": "node scripts/vendor-dialkit.mjs && node scripts/vendor-meeting-planner.mjs",
     "test": "node --test murmurs/tests/*.mjs",
     "start": "python3 -m http.server 8000"
   },
   "devDependencies": {
-    "dialkit": "2.2.1"
+    "@ui-sdk/core": "0.1.0-beta.20",
+    "@ui-sdk/web": "0.1.0-beta.20",
+    "dialkit": "2.2.1",
+    "esbuild": "0.28.2"
   }
 }
