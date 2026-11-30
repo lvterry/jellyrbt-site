@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Meeting planner share image</title>
+<style>
+  :root {
+    --ink: #252528;
+    --muted: #626268;
+    --work: #d8edd8;
+    --off: #f8e8d1;
+    --sleep: #e6e3f1;
+    --accent-ink: #98242d;
+    --accent-wash: #fae4e6;
+    --band-fill: #d8364112;
+    --band-border: #bf303a80;
+    --guide: #e6e6ea;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #fff; }
+  body {
+    color: var(--ink);
+    font: 400 16px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: 64px 80px 56px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .wordmark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .wordmark img { width: 26px; height: 26px; }
+
+  h1 {
+    margin: 32px 0 0;
+    font-size: 68px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.98;
+  }
+
+  .chart { margin-top: 48px; }
+  .scale, .row {
+    display: grid;
+    grid-template-columns: 176px minmax(0, 1fr);
+    column-gap: 22px;
+  }
+
+  .axis {
+    position: relative;
+    height: 26px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .axis span { position: absolute; top: 0; transform: translateX(-50%); }
+  .axis span:first-child { transform: none; }
+  .axis span:last-child { transform: translateX(-100%); }
+
+  .body { position: relative; }
+  .row { align-items: end; margin-top: 14px; }
+  .city { padding-bottom: 3px; }
+  .city strong {
+    display: block;
+    font-size: 21px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+  .city span {
+    color: var(--muted);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .track-wrap { position: relative; height: 72px; }
+  .track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 32px;
+    overflow: hidden;
+    border: 1px solid #26263017;
+    border-radius: 5px;
+    background: linear-gradient(to right,
+      var(--sleep) 0 29.1667%,
+      var(--off) 29.1667% 37.5%,
+      var(--work) 37.5% 70.8333%,
+      var(--off) 70.8333% 95.8333%,
+      var(--sleep) 95.8333% 100%);
+  }
+  .track.london {
+    background: linear-gradient(to right,
+      var(--sleep) 0 8.3333%,
+      var(--off) 8.3333% 16.6667%,
+      var(--work) 16.6667% 50%,
+      var(--off) 50% 75%,
+      var(--sleep) 75% 100%);
+  }
+
+  .overlay {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 198px;
+    pointer-events: none;
+  }
+  .guides {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to right, transparent calc(25% - 0.5px), var(--guide) calc(25% - 0.5px) calc(25% + 0.5px), transparent calc(25% + 0.5px)),
+      linear-gradient(to right, transparent calc(50% - 0.5px), var(--guide) calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+      linear-gradient(to right, transparent calc(75% - 0.5px), var(--guide) calc(75% - 0.5px) calc(75% + 0.5px), transparent calc(75% + 0.5px));
+  }
+  .band {
+    position: absolute;
+    top: 2px;
+    bottom: 0;
+    left: 37.5%;
+    width: 2.0833%;
+    border: 1px solid var(--band-border);
+    border-radius: 3px;
+    background: var(--band-fill);
+  }
+  .tag {
+    position: absolute;
+    z-index: 2;
+    left: calc(37.5% + 2px);
+    width: 52px;
+    padding: 4px 0;
+    border-radius: 4px;
+    background: var(--accent-wash);
+    color: var(--accent-ink);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .tag-ny { top: 12px; }
+  .tag-london { top: 98px; }
+</style>
+</head>
+<body>
+  <div class="wordmark"><img src="/assets/favicon.svg" alt="">JellyRabbit</div>
+  <h1>Plan a meeting<br>across time zones</h1>
+  <div class="chart">
+    <div class="scale">
+      <div></div>
+      <div class="axis">
+        <span style="left:0">00:00</span>
+        <span style="left:25%">06:00</span>
+        <span style="left:50%">12:00</span>
+        <span style="left:75%">18:00</span>
+        <span style="left:100%">24:00</span>
+      </div>
+    </div>
+    <div class="body">
+      <div class="row">
+        <div class="city"><strong>New York</strong><span>UTC−05:00</span></div>
+        <div class="track-wrap"><div class="track"></div></div>
+      </div>
+      <div class="row">
+        <div class="city"><strong>London</strong><span>UTC+00:00</span></div>
+        <div class="track-wrap"><div class="track london"></div></div>
+      </div>
+      <div class="overlay">
+        <div class="guides"></div>
+        <div class="band"></div>
+        <div class="tag tag-ny">09:00</div>
+        <div class="tag tag-london">14:00</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
