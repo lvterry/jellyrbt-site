@@ -1,6 +1,6 @@
 import './vendor/ui-sdk.js';
 import { canonicalZone, cities, cityName } from './cities.js';
-import { MINUTE, STEP, cityPeriods, cityTime, dayDifference, dayWindow, localOffset, snap } from './time.js';
+import { MINUTE, STEP, cityPeriods, cityTime, dayDifference, dayWindow, localOffset, shiftDate, snap } from './time.js';
 
 const datePicker = document.querySelector('#date');
 const durationSelect = document.querySelector('#duration');
@@ -62,30 +62,60 @@ function percent(minutes) {
   return `${minutes / windowOfDay.minutes * 100}%`;
 }
 
+function dayShift(days) {
+  if (days > 0) return `+${days}d`;
+  if (days < 0) return `−${Math.abs(days)}d`;
+  return '';
+}
+
 function renderAxis() {
   const ticks = document.createDocumentFragment();
   const lines = document.createDocumentFragment();
-  const addTick = (text, offset, minor = false) => {
+  const timeline = chart.closest('.timeline');
+  timeline.style.setProperty('--day-start', percent(windowOfDay.dayStart));
+  timeline.style.setProperty('--day-end', percent(windowOfDay.dayEnd));
+
+  const addTick = (text, offset, { minor = false, shoulder = false, edge = '' } = {}) => {
     const tick = document.createElement('span');
     tick.className = 'tick';
     tick.textContent = text;
     tick.style.setProperty('--x', percent(offset));
     tick.toggleAttribute('data-minor', minor);
+    tick.toggleAttribute('data-shoulder', shoulder);
+    if (edge) tick.dataset.edge = edge;
+    if (shoulder) {
+      const delta = dayDifference(cityTime(windowOfDay.start + offset * MINUTE, localZone).date, date);
+      if (delta) {
+        const shift = document.createElement('span');
+        shift.className = 'tick-shift';
+        shift.textContent = dayShift(delta);
+        tick.append(shift);
+      }
+    }
     ticks.append(tick);
   };
+  const addGuide = (offset, day = false) => {
+    const line = document.createElement('span');
+    line.className = day ? 'guide guide-day' : 'guide';
+    line.style.setProperty('--x', percent(offset));
+    lines.append(line);
+  };
 
-  addTick(cityTime(windowOfDay.start, localZone).clock, 0);
-  for (let offset = STEP; offset < windowOfDay.minutes - 45; offset += STEP) {
+  const startTime = cityTime(windowOfDay.start, localZone);
+  addTick(startTime.clock, 0, { shoulder: true, edge: 'start' });
+  addTick('00:00', windowOfDay.dayStart);
+  addGuide(windowOfDay.dayStart, true);
+  for (let offset = windowOfDay.dayStart + STEP; offset < windowOfDay.dayEnd; offset += STEP) {
     const time = cityTime(windowOfDay.start + offset * MINUTE, localZone);
     if (time.hour > 0 && time.hour % 3 === 0 && time.minute === 0) {
-      addTick(time.clock, offset, time.hour % 6 !== 0);
-      const line = document.createElement('span');
-      line.className = 'guide';
-      line.style.setProperty('--x', percent(offset));
-      lines.append(line);
+      addTick(time.clock, offset, { minor: time.hour % 6 !== 0 });
+      addGuide(offset);
     }
   }
-  addTick('24:00', windowOfDay.minutes);
+  addTick('24:00', windowOfDay.dayEnd);
+  addGuide(windowOfDay.dayEnd, true);
+  const endTime = cityTime(windowOfDay.start + windowOfDay.minutes * MINUTE, localZone);
+  addTick(endTime.clock, windowOfDay.minutes, { shoulder: true, edge: 'end' });
   axis.replaceChildren(ticks);
   guides.replaceChildren(lines);
 }
@@ -147,7 +177,7 @@ function renderSelection() {
     const from = cityTime(start, row.city.zone);
     const to = cityTime(end, row.city.zone);
     const startDay = dayDifference(from.date, date);
-    const shift = startDay > 0 ? `+${startDay}` : startDay < 0 ? `−${Math.abs(startDay)}` : '';
+    const shift = dayShift(startDay);
     const labels = new Set(row.periods
       .filter(period => period.end > offset && period.start < offset + duration)
       .map(period => periodLabels[period.kind]));
@@ -342,10 +372,11 @@ datePicker.addEventListener('valuechange', event => {
     event.preventDefault();
     return;
   }
-  const localClock = cityTime(windowOfDay.start + selection * MINUTE, localZone).clock;
+  const at = cityTime(windowOfDay.start + selection * MINUTE, localZone);
+  const days = Math.round(dayDifference(at.date, date));
   date = next;
   windowOfDay = nextWindow;
-  selection = localOffset(date, localClock, nextWindow.start);
+  selection = localOffset(shiftDate(date, days), at.clock, nextWindow.start);
   refreshTimeline();
 });
 

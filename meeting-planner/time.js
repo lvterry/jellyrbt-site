@@ -35,15 +35,29 @@ export function cityTime(timestamp, zone) {
   };
 }
 
+const SHOULDER = 3 * 60;
+
+// Selected local day, plus three hours on either side so a meeting can cross midnight.
 export function dayWindow(date) {
   const tomorrow = new Date(Date.parse(date) + DAY).toISOString().split('T')[0];
-  const start = new Date(`${date}T00:00:00`).getTime();
-  const end = new Date(`${tomorrow}T00:00:00`).getTime();
-  return { start, minutes: (end - start) / MINUTE };
+  const midnight = new Date(`${date}T00:00:00`).getTime();
+  const nextMidnight = new Date(`${tomorrow}T00:00:00`).getTime();
+  const start = midnight - SHOULDER * MINUTE;
+  const end = nextMidnight + SHOULDER * MINUTE;
+  return {
+    start,
+    minutes: (end - start) / MINUTE,
+    dayStart: SHOULDER,
+    dayEnd: SHOULDER + (nextMidnight - midnight) / MINUTE,
+  };
 }
 
 export function dayDifference(date, reference) {
   return (Date.parse(date) - Date.parse(reference)) / DAY;
+}
+
+export function shiftDate(date, days) {
+  return new Date(Date.parse(date) + days * DAY).toISOString().slice(0, 10);
 }
 
 export function localOffset(date, clock, start) {

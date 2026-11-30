@@ -161,7 +161,12 @@ ui-select-trigger:active .duration-control { transform: translateY(1px); }
 .sound-toggle[aria-pressed="false"] .icon-sound { display: none; }
 .sound-toggle[aria-pressed="false"] { color: var(--muted); }
 
-.timeline { border-block: 1px solid var(--edge); }
+.timeline {
+  --day-start: 10%;
+  --day-end: 90%;
+  --shoulder: #f5f5f7;
+  border-block: 1px solid var(--edge);
+}
 
 .chart-heading {
   display: grid;
@@ -176,9 +181,14 @@ ui-select-trigger:active .duration-control { transform: translateY(1px); }
 .axis-heading { padding-top: 11px; }
 
 .axis {
+  container-type: inline-size;
   position: relative;
   grid-column: 2;
   height: 26px;
+  background: linear-gradient(to right,
+    var(--shoulder) var(--day-start),
+    transparent var(--day-start) var(--day-end),
+    var(--shoulder) var(--day-end));
   color: var(--muted);
   font-size: 12px;
   line-height: 1;
@@ -201,10 +211,15 @@ ui-select-trigger:active .duration-control { transform: translateY(1px); }
   content: "";
 }
 
-.tick:first-child { transform: none; }
-.tick:first-child::after { left: 0; }
-.tick:last-child { transform: translateX(-100%); }
-.tick:last-child::after { left: 100%; }
+.tick[data-edge="start"] { transform: none; }
+.tick[data-edge="start"]::after { left: 0; }
+.tick[data-edge="end"] { transform: translateX(-100%); }
+.tick[data-edge="end"]::after { left: 100%; }
+.tick-shift { margin-left: 3px; font-size: 11px; font-weight: 500; }
+
+@container (max-width: 920px) {
+  .tick[data-shoulder] { visibility: hidden; }
+}
 
 .chart-body { position: relative; }
 .chart-body:has(#meeting-start:focus-visible) {
@@ -258,6 +273,10 @@ ui-select-trigger:active .duration-control { transform: translateY(1px); }
 .track-area {
   position: relative;
   min-height: 76px;
+  background: linear-gradient(to right,
+    var(--shoulder) var(--day-start),
+    transparent var(--day-start) var(--day-end),
+    var(--shoulder) var(--day-end));
   cursor: crosshair;
   touch-action: pan-y;
 }
@@ -287,6 +306,7 @@ ui-select-trigger:active .duration-control { transform: translateY(1px); }
 
 .chart-guides { box-shadow: inset 1px 0 var(--guide), inset -1px 0 var(--guide); }
 .guide { position: absolute; inset: 0 auto 0 var(--x); border-left: 1px solid var(--guide); }
+.guide-day { border-left-color: var(--edge); }
 .chart-overlay { z-index: 1; }
 
 .meeting-band, .meeting-preview {
@@ -332,7 +352,7 @@ ui-select-trigger:active .duration-control { transform: translateY(1px); }
   pointer-events: none;
 }
 
-.time-tag:has(.day-shift:not([hidden])) { --tag-width: 64px; }
+.time-tag:has(.day-shift:not([hidden])) { --tag-width: 76px; }
 .day-shift { font-size: 11px; font-weight: 500; }
 
 .planner-footer {
