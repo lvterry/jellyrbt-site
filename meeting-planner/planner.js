@@ -35,6 +35,7 @@ const saved = savedSettings();
 const savedCities = Array.isArray(saved.cities) ? saved.cities : [defaultCity.id];
 let added = [...new Set(savedCities)].map(id => cityById.get(id)).filter(city => city && city.id !== localCity.id);
 let duration = durations.includes(saved.duration) ? saved.duration : durations[0];
+let soundOn = saved.sound !== false;
 let date = cityTime(Date.now(), localZone).date;
 let windowOfDay = dayWindow(date);
 let limit = lastStart();
@@ -47,7 +48,7 @@ let renderedRows = [];
 
 function saveSettings() {
   try {
-    localStorage.setItem(storageKey, JSON.stringify({ cities: added.map(city => city.id), duration }));
+    localStorage.setItem(storageKey, JSON.stringify({ cities: added.map(city => city.id), duration, sound: soundOn }));
   } catch {
     // The planner also works in browsers that block storage.
   }
@@ -203,7 +204,7 @@ function tickAudio() {
 
 function playTick() {
   const ctx = tickAudio();
-  if (!ctx || ctx.state !== 'running' || document.hidden) return;
+  if (!soundOn || !ctx || ctx.state !== 'running' || document.hidden) return;
   const now = ctx.currentTime;
   if (now - lastTick < 0.016) return;
   lastTick = now;
@@ -237,7 +238,7 @@ function playTick() {
 
 function playChime() {
   const ctx = tickAudio();
-  if (!ctx || document.hidden) return;
+  if (!soundOn || !ctx || document.hidden) return;
   const start = () => {
     if (ctx.state !== 'running' || document.hidden) return;
     const now = ctx.currentTime;
@@ -268,6 +269,26 @@ function playChime() {
   if (ctx.state === 'running') start();
   else ctx.resume().then(start);
 }
+
+const soundToggle = document.querySelector('.sound-toggle');
+
+function renderSoundToggle() {
+  soundToggle.setAttribute('aria-pressed', String(soundOn));
+  soundToggle.setAttribute('aria-label', soundOn ? 'Mute sound' : 'Unmute sound');
+  soundToggle.title = soundOn ? 'Mute sound' : 'Unmute sound';
+}
+
+soundToggle.addEventListener('click', () => {
+  soundOn = !soundOn;
+  renderSoundToggle();
+  saveSettings();
+  if (!soundOn) return;
+  const ctx = tickAudio();
+  if (!ctx) return;
+  if (ctx.state === 'running') playTick();
+  else ctx.resume().then(() => { if (soundOn) playTick(); });
+});
+renderSoundToggle();
 
 document.addEventListener('pointerdown', tickAudio);
 

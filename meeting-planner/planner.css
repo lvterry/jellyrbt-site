@@ -93,6 +93,7 @@ h1 {
 .controls {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-end;
   gap: 12px 16px;
   margin-bottom: 36px;
 }
@@ -139,6 +140,23 @@ h1 {
 .date-control button:hover, .date-control button[aria-expanded="true"] { background: var(--surface-hover); }
 .duration-control { width: 134px; }
 .chevron { margin-inline-start: auto; }
+
+.sound-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.sound-toggle:hover { background: var(--surface-hover); }
+.sound-toggle:active { transform: translateY(1px); }
+.sound-toggle[aria-pressed="true"] .icon-muted,
+.sound-toggle[aria-pressed="false"] .icon-sound { display: none; }
+.sound-toggle[aria-pressed="false"] { color: var(--muted); }
 
 .timeline { border-block: 1px solid var(--edge); }
 

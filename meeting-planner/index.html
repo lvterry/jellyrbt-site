@@ -20,6 +20,8 @@
     <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></symbol>
     <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M4.5 9.5v5h3.2L12 18V6L7.7 9.5z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M17.8 7a7 7 0 0 1 0 10"/></symbol>
+    <symbol id="muted" viewBox="0 0 24 24"><path d="M4.5 9.5v5h3.2L12 18V6L7.7 9.5z"/><path d="m16 10 4 4m0-4-4 4"/></symbol>
   </svg>
 
   <header class="site-header">
@@ -67,6 +69,10 @@
             <ui-select-item value="180">3 hours</ui-select-item>
           </ui-select-content>
         </ui-select>
+        <button class="sound-toggle" type="button" aria-pressed="true" aria-label="Mute sound">
+          <svg class="icon icon-sound" aria-hidden="true"><use href="#sound"/></svg>
+          <svg class="icon icon-muted" aria-hidden="true"><use href="#muted"/></svg>
+        </button>
       </div>
 
       <div class="timeline">
