@@ -39,12 +39,36 @@
   }
   .wordmark img { width: 26px; height: 26px; }
 
+  .title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    margin-top: 32px;
+  }
+
   h1 {
-    margin: 32px 0 0;
-    font-size: 68px;
+    margin: 0;
+    font-size: 64px;
     font-weight: 700;
     letter-spacing: -0.04em;
     line-height: 0.98;
+  }
+
+  .cta {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 325px;
+    height: 84px;
+    padding: 0;
+    border-radius: 999px;
+    background: #bf303a;
+    color: #fff;
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
 
   .chart { margin-top: 48px; }
@@ -155,7 +179,10 @@
 </head>
 <body>
   <div class="wordmark"><img src="/assets/favicon.svg" alt="">JellyRabbit</div>
-  <h1>Plan a meeting<br>across time zones</h1>
+  <div class="title">
+    <h1>Plan a meeting<br>across time zones</h1>
+    <div class="cta">Plan a meeting</div>
+  </div>
   <div class="chart">
     <div class="scale">
       <div></div>
