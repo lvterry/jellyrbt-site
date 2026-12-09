@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Paper Mono";
+  src: url("../fonts/paper-mono/PaperMono-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light dark;
   --paper: #f8f8f7;
@@ -26,7 +34,7 @@ body {
   padding: clamp(24px, 5vw, 64px);
   background: var(--paper);
   color: var(--ink);
-  font: 0.9375rem/1.6 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font: 0.9375rem/1.6 "Paper Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
 
 .studio {
