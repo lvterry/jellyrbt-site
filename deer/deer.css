@@ -1,0 +1,237 @@
+/* Colors follow the mini program's own palette (miniprogram/app.wxss). */
+:root {
+  --canvas: #fff8ef;
+  --surface: #ffffff;
+  --ink: #233d4d;
+  --ink-secondary: #526875;
+  --accent: #fb6107;
+  --border: rgba(35, 61, 77, 0.12);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--canvas);
+  /* Faint dot grid, a nod to the calendar's day cells. */
+  background-image: radial-gradient(circle, rgba(35, 61, 77, 0.07) 1.2px, transparent 1.6px);
+  background-size: 22px 22px;
+  background-position: center top;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+figure { margin: 0; }
+
+img { display: block; max-width: 100%; height: auto; }
+
+.hero {
+  flex: 1;
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 64px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+}
+
+.copy {
+  --rise-y: 22px;
+  animation: rise-in 0.65s var(--ease-out) 0.12s both;
+}
+
+.product {
+  margin: 0 0 clamp(16px, 2vw, 24px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.product img {
+  width: auto;
+  height: 40px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(30px, 3.8vw, 52px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+/* Break only at the comma so each clause stays whole. */
+h1 span {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.qr {
+  margin-top: clamp(40px, 6vw, 72px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
+  gap: 16px;
+}
+
+.qr-disc {
+  width: clamp(168px, 17vw, 212px);
+  aspect-ratio: 1;
+  padding: 10px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 32px rgba(35, 61, 77, 0.08);
+}
+
+.qr-disc img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.qr figcaption {
+  color: var(--ink-secondary);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+/* Touch devices can't scan their own screen; long-press opens the code instead. */
+.hint-press { display: none; }
+
+@media (pointer: coarse) {
+  .hint-scan { display: none; }
+  .hint-press { display: inline; }
+}
+
+/* Room scene rising upper-right, with calendar and chart fanned across the bottom. */
+.showcase {
+  --rise-y: 14px;
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  justify-self: center;
+  aspect-ratio: 1 / 1.24;
+  animation: rise-in 0.6s var(--ease-out) 0.54s both;
+}
+
+.room,
+.card {
+  animation: card-spread 0.6s var(--ease-out) 1.08s both;
+}
+
+.room {
+  --rest-rotate: 2deg;
+  --tuck-x: -6px;
+  --tuck-y: 8px;
+  --tuck-rotate: 0.8deg;
+  position: absolute;
+  left: 24%;
+  top: 0%;
+  width: 67%;
+  border-radius: 28px;
+  transform: rotate(var(--rest-rotate));
+  z-index: 1;
+  /* Darker than the card shadow: a light shadow vanishes beside the dark scene. */
+  box-shadow:
+    0 28px 64px rgba(35, 61, 77, 0.28),
+    0 8px 20px rgba(35, 61, 77, 0.14);
+}
+
+.card {
+  position: absolute;
+  padding: 3%;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 48px rgba(35, 61, 77, 0.18);
+}
+
+.calendar {
+  --rest-rotate: -3.5deg;
+  --tuck-x: 10px;
+  --tuck-y: -7px;
+  --tuck-rotate: -1.8deg;
+  left: 0%;
+  top: 55%;
+  width: 51%;
+  transform: rotate(var(--rest-rotate));
+  z-index: 3;
+}
+
+.chart {
+  --rest-rotate: 3deg;
+  --tuck-x: -10px;
+  --tuck-y: -7px;
+  --tuck-rotate: 1.3deg;
+  left: 48%;
+  top: 68%;
+  width: 49%;
+  transform: rotate(var(--rest-rotate));
+  z-index: 2;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise-y));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes card-spread {
+  from {
+    transform: translate(var(--tuck-x), var(--tuck-y)) rotate(var(--tuck-rotate));
+  }
+  to {
+    transform: translate(0, 0) rotate(var(--rest-rotate));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy,
+  .showcase,
+  .room,
+  .card {
+    animation: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 56px;
+    padding-top: 40px;
+  }
+
+  .copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  h1 { font-size: clamp(28px, 7.4vw, 40px); }
+
+  .qr { margin-top: 32px; }
+
+  .showcase { max-width: 400px; }
+
+  .room { border-radius: 20px; }
+
+  .card { border-radius: 16px; }
+}
