@@ -75,6 +75,13 @@ h1 span {
   white-space: nowrap;
 }
 
+/* Fullwidth stops draw in the left of their em box. Counting the blank
+   half toward the line width pulls a centered slogan left of the mark. */
+h1 .punct {
+  display: inline-block;
+  width: 0.4em;
+}
+
 .qr {
   margin-top: clamp(40px, 6vw, 72px);
   display: flex;
@@ -85,10 +92,13 @@ h1 span {
 }
 
 .qr-disc {
+  /* Safari adds padding and border on top of aspect-ratio when
+     box-sizing is border-box, which stretches this into an ellipse. */
   width: clamp(168px, 17vw, 212px);
-  aspect-ratio: 1;
+  height: clamp(168px, 17vw, 212px);
   padding: 10px;
   border-radius: 50%;
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
   box-shadow: 0 12px 32px rgba(35, 61, 77, 0.08);
@@ -97,7 +107,10 @@ h1 span {
 .qr-disc img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
   border-radius: 50%;
+  /* Safari often leaves a replaced image square despite border-radius. */
+  clip-path: circle(50%);
 }
 
 .qr figcaption {
@@ -225,7 +238,14 @@ h1 span {
     text-align: center;
   }
 
-  h1 { font-size: clamp(28px, 7.4vw, 40px); }
+  h1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    font-size: clamp(28px, 7.4vw, 40px);
+    text-align: center;
+  }
 
   .qr { margin-top: 32px; }
 
