@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>小鹿陪伴分享图</title>
+<style>
+  :root {
+    --canvas: #fff8ef;
+    --surface: #ffffff;
+    --ink: #233d4d;
+    --ink-secondary: #526875;
+    --border: rgba(35, 61, 77, 0.12);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+  }
+
+  body {
+    padding: 44px 68px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: 36px;
+    background-color: var(--canvas);
+    background-image: radial-gradient(circle, rgba(35, 61, 77, 0.08) 1.4px, transparent 1.8px);
+    background-size: 24px 24px;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { display: block; max-width: 100%; height: auto; }
+
+  .product {
+    margin: 0 0 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 28px;
+    font-weight: 700;
+  }
+
+  .product img {
+    width: auto;
+    height: 56px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+  }
+
+  h1 span {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .note {
+    margin: 28px 0 0;
+    color: var(--ink-secondary);
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  .showcase {
+    position: relative;
+    width: 450px;
+    height: 540px;
+    justify-self: center;
+  }
+
+  .room {
+    position: absolute;
+    left: 24%;
+    top: 0%;
+    width: 67%;
+    border-radius: 26px;
+    transform: rotate(2deg);
+    z-index: 1;
+    box-shadow:
+      0 24px 56px rgba(35, 61, 77, 0.28),
+      0 8px 18px rgba(35, 61, 77, 0.14);
+  }
+
+  .card {
+    position: absolute;
+    padding: 13px;
+    border-radius: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 18px 42px rgba(35, 61, 77, 0.18);
+  }
+
+  .calendar {
+    left: 0%;
+    top: 55%;
+    width: 51%;
+    transform: rotate(-3.5deg);
+    z-index: 3;
+  }
+
+  .chart {
+    left: 48%;
+    top: 68%;
+    width: 49%;
+    transform: rotate(3deg);
+    z-index: 2;
+  }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <p class="product"><img src="./mascot.png" alt="" width="300" height="328">小鹿陪伴</p>
+    <h1><span>轻点日期记下生理期，</span><span>还有一只小鹿陪着你。</span></h1>
+    <p class="note">微信小程序</p>
+  </div>
+
+  <div class="showcase">
+    <img class="room" src="./deer-room.jpg" alt="" width="933" height="1300">
+    <div class="card chart">
+      <img src="./chart.jpg" alt="" width="800" height="515">
+    </div>
+    <div class="card calendar">
+      <img src="./calendar.jpg" alt="" width="800" height="766">
+    </div>
+  </div>
+</body>
+</html>
