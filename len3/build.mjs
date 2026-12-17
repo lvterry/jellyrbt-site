@@ -133,6 +133,8 @@ function documentFor(item) {
   gtag('js', new Date());
   gtag('config', 'G-Y1WFFLTVGB');
 </script>
+<!-- Umami analytics -->
+<script defer src="https://analytics.putaoso.com/script.js" data-website-id="d6cf741d-f148-4029-969f-339743628391"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="${esc(item.description)}"><title>${esc(item === overview ? item.title : `${item.title} · Len3 Design System`)}</title>
 <link rel="icon" href="${root}assets/mark.svg" type="image/svg+xml">
